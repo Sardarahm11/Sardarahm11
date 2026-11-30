@@ -1,0 +1,45 @@
+/* FX pack — premium look building blocks. Load with <link rel="stylesheet" href="/home/claude/toolkit/fx/fx.css"> */
+:root { --gold1:#fff1b8; --gold2:#f5c542; --gold3:#b8860b; --cyan:#47f5ff; --magenta:#ff3df2; --ink:#07070a; }
+
+/* gold gradient text */
+.fx-gold { background: linear-gradient(180deg, var(--gold1) 0%, var(--gold2) 45%, var(--gold3) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 6px 18px rgba(245,197,66,.35)); }
+.fx-chrome { background: linear-gradient(180deg,#fff 0%,#c9d3e0 45%,#5d6b7c 52%,#e8eef6 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.fx-neon { color:#fff; text-shadow: 0 0 6px #fff, 0 0 18px var(--cyan), 0 0 42px var(--cyan), 0 0 80px var(--cyan); }
+.fx-neon-pink { color:#fff; text-shadow: 0 0 6px #fff, 0 0 18px var(--magenta), 0 0 42px var(--magenta), 0 0 80px var(--magenta); }
+
+/* text shine (FX.shine): band clipped to the glyphs, animate --sweep 100% -> 0% */
+.fx-shine { position:absolute; inset:0; color:transparent; pointer-events:none; filter:none; --sweep:100%;
+  background: linear-gradient(105deg, transparent 42%, var(--shine, rgba(255,255,255,.95)) 50%, transparent 58%) no-repeat;
+  background-size: 300% 100%; background-position: var(--sweep) 0; -webkit-background-clip:text; background-clip:text; }
+
+/* box light sweep (cards, buttons, images — not text): animate --sweep from -40% to 130% */
+.fx-sweep { position: relative; overflow: hidden; --sweep: -40%; }
+.fx-sweep::after { content: ""; position: absolute; inset: -20% auto -20% var(--sweep); width: 28%; transform: skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent); mix-blend-mode: overlay; pointer-events: none; }
+
+/* glass card */
+.fx-glass { background: linear-gradient(145deg, rgba(255,255,255,.14), rgba(255,255,255,.04)); border: 1.5px solid rgba(255,255,255,.22);
+  border-radius: 36px; backdrop-filter: blur(22px) saturate(140%); -webkit-backdrop-filter: blur(22px) saturate(140%);
+  box-shadow: 0 30px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.35); }
+.fx-glass.gold { border-color: rgba(245,197,66,.55); box-shadow: 0 30px 80px rgba(0,0,0,.5), 0 0 40px rgba(245,197,66,.15), inset 0 1px 0 rgba(255,241,184,.4); }
+
+/* overlays */
+.fx-vignette { position:absolute; inset:0; pointer-events:none; background: radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.75) 100%); }
+.fx-scanlines { position:absolute; inset:0; pointer-events:none; background: repeating-linear-gradient(0deg, rgba(255,255,255,.06) 0 2px, transparent 2px 5px); mix-blend-mode: overlay; }
+.fx-grid { position:absolute; inset:0; pointer-events:none; background-image: linear-gradient(rgba(71,245,255,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(71,245,255,.12) 1px, transparent 1px); background-size: 60px 60px; }
+.fx-noise { position:absolute; inset:0; pointer-events:none; opacity:.08; mix-blend-mode: overlay; }
+
+/* glitch: element with data-text; FX.glitch() drives --gx/--gy/--gclip */
+.fx-glitch { position: relative; --gx: 0px; --gy: 0px; --gclip: inset(0 0 0 0); }
+.fx-glitch::before, .fx-glitch::after { content: attr(data-text); position: absolute; inset: 0; clip-path: var(--gclip); }
+.fx-glitch::before { color: #ff2a6d; transform: translate(var(--gx), var(--gy)); mix-blend-mode: screen; }
+.fx-glitch::after { color: #05d9e8; transform: translate(calc(var(--gx) * -1), calc(var(--gy) * -1)); mix-blend-mode: screen; }
+
+/* phone mockup */
+.fx-phone { position:absolute; width: 520px; height: 1060px; border-radius: 78px; background:#0b0b10; padding: 18px;
+  box-shadow: 0 0 0 3px #2a2a33, 0 0 0 9px #111116, 0 40px 120px rgba(0,0,0,.6); }
+.fx-phone .screen { position:relative; width:100%; height:100%; border-radius: 62px; overflow:hidden; background:#101018; }
+.fx-phone .island { position:absolute; top: 18px; left: 50%; width: 150px; height: 42px; margin-left:-75px; border-radius: 30px; background:#000; z-index:5; }
+
+.fx-chip { display:inline-flex; align-items:center; gap:14px; padding: 14px 26px; border-radius: 999px; font: 600 34px 'Space Grotesk'; color:#fff;
+  background: rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.2); }

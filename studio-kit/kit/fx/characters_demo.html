@@ -1,0 +1,92 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/home/claude/toolkit/fx/fx.css">
+<script type="importmap">{"imports":{"three":"/home/claude/toolkit/node/node_modules/three/build/three.module.js","three/addons/":"/home/claude/toolkit/node/node_modules/three/examples/jsm/"}}</script>
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#06060a;color:#fff}
+#gl{position:absolute;inset:0;width:1080px;height:1920px}
+.ov{position:absolute;inset:0;pointer-events:none}
+.tag{position:absolute;left:0;right:0;top:170px;text-align:center;font:600 30px 'JetBrains Mono';letter-spacing:10px;color:rgba(255,255,255,.6)}
+.ttl{position:absolute;left:0;right:0;top:250px;text-align:center;margin:0}
+#t1{font:400 150px 'Bebas Neue'} #t2{font:800 92px 'Unbounded'} #t3{font:italic 700 110px 'Playfair Display'} #t4{font:700 80px 'Syne'} #t5{font:600 96px 'Cinzel'} #t6{font:700 84px 'Sora'}
+.cap{position:absolute;left:90px;right:90px;bottom:300px;text-align:center;font:400 50px/1.9 'Noto Nastaliq Urdu';direction:rtl;padding:18px 30px 30px}
+#av{position:absolute;left:60px;right:60px;top:520px;display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+#av div{aspect-ratio:1;border-radius:36px;overflow:hidden;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15)}
+#av img{width:100%;height:100%;display:block}
+.brand{position:absolute;bottom:120px;width:100%;text-align:center;font:500 26px 'Inter';color:rgba(255,255,255,.35);letter-spacing:8px}
+</style></head><body>
+<canvas id="gl" width="1080" height="1920"></canvas>
+<div class="ov" id="o1"><div class="tag">01 · ROBOT · 14 MOVES</div><h1 class="ttl fx-gold" id="t1">LET'S DANCE</h1></div>
+<div class="ov" id="o2"><div class="tag">02 · WALK → RUN BLEND</div><h1 class="ttl fx-chrome" id="t2">ON THE MOVE</h1></div>
+<div class="ov" id="o3"><div class="tag">03 · MOTION-CAPTURE DANCE</div><h1 class="ttl fx-gold" id="t3">Samba</h1></div>
+<div class="ov" id="o4"><div class="tag">04 · TALKING 3D HOST · LIP-SYNC</div><h1 class="ttl fx-neon" id="t4">AI HOST</h1><div class="cap fx-glass" id="cap4"></div></div>
+<div class="ov" id="o5"><div class="tag">05 · ANIMATED ANIMALS</div><h1 class="ttl" id="t5" style="color:#fff4d6">WILD</h1></div>
+<div class="ov" id="o6" style="background:linear-gradient(170deg,#1b1530,#0a0912)"><div class="tag">06 · 31 AVATAR STYLES</div><h1 class="ttl" id="t6">Any Character</h1><div id="av"></div></div>
+<div class="brand">CHARACTER LIBRARY</div>
+<script src="/home/claude/toolkit/js/gsap.min.js"></script>
+<script src="/home/claude/toolkit/fx/fx.js"></script>
+<script type="module">
+import { loadCharacter, talkingFace, sequence, THREE } from '/home/claude/toolkit/fx/characters.mjs';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { hologramMaterial, makeProjector } from '/home/claude/toolkit/fx/hologram.mjs';
+const $ = s => document.querySelector(s), DUR = [4, 4, 4, 6.2, 4, 4], ST = DUR.map((d, i) => DUR.slice(0, i).reduce((x, y) => x + y, 0));
+const R = new THREE.WebGLRenderer({ canvas: $('#gl'), antialias: true, preserveDrawingBuffer: true });
+R.setSize(1080, 1920, false); R.setPixelRatio(1); R.outputColorSpace = THREE.SRGBColorSpace; R.toneMapping = THREE.ACESFilmicToneMapping; R.shadowMap.enabled = true;
+const env = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture;
+function stage(bg, fov = 30) { const s = new THREE.Scene(); s.background = new THREE.Color(bg); s.environment = env; const c = new THREE.PerspectiveCamera(fov, 1080 / 1920, .05, 200); return { s, c }; }
+function floor(s, color, r = 6) { const f = new THREE.Mesh(new THREE.CircleGeometry(r, 96), new THREE.MeshStandardMaterial({ color, roughness: .35, metalness: .4 })); f.rotation.x = -Math.PI / 2; f.receiveShadow = true; s.add(f); return f; }
+function keyLight(s, color = 0xffffff, i = 3, pos = [3, 6, 4]) { const l = new THREE.DirectionalLight(color, i); l.position.set(...pos); l.castShadow = true; l.shadow.mapSize.set(1024, 1024); Object.assign(l.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4 }); s.add(l); return l; }
+await document.fonts.ready;
+
+// 1 robot on hologram stage
+const S1 = stage(0x07070d); const robot = await loadCharacter('robot', R); robot.root.scale.setScalar(.3); S1.s.add(robot.root);
+const ring = new THREE.Mesh(new THREE.TorusGeometry(1.25, .02, 8, 128), new THREE.MeshBasicMaterial({ color: 0xf5c542 })); ring.rotation.x = Math.PI / 2; ring.position.y = .01; S1.s.add(ring);
+floor(S1.s, 0x15131c); keyLight(S1.s, 0xfff0d0, 3); const rim1 = new THREE.PointLight(0x47f5ff, 30, 10); rim1.position.set(-2, 2.5, -2); S1.s.add(rim1);
+const draw1 = lt => { robot.pose(sequence([{ clip: 'Wave', start: 0 }, { clip: 'Dance', start: 1.2 }, { clip: 'ThumbsUp', start: 3.2, loop: false }], lt));
+  const a = .5 + lt * .25; S1.c.position.set(Math.sin(a) * 6.4, 1.7, Math.cos(a) * 6.4); S1.c.lookAt(0, .55, 0); ring.scale.setScalar(1 + .04 * Math.sin(lt * 6)); R.render(S1.s, S1.c); };
+// 2 soldier walk -> run on a grid
+const S2 = stage(0x0b1018); const sol = await loadCharacter('soldier', R); S2.s.add(sol.root); sol.root.rotation.y = Math.PI;
+const grid = new THREE.GridHelper(80, 80, 0x47f5ff, 0x1d3550); grid.material.transparent = true; grid.material.opacity = .45; S2.s.add(grid);
+S2.s.fog = new THREE.Fog(0x0b1018, 6, 22); keyLight(S2.s, 0xdfe8ff, 3); S2.s.add(new THREE.HemisphereLight(0x88aaff, 0x101010, 1));
+const draw2 = lt => { sol.pose(sequence([{ clip: 'Idle', start: 0 }, { clip: 'Walk', start: .6 }, { clip: 'Run', start: 2.0 }], lt));
+  const speed = lt < .6 ? 0 : lt < 2 ? 1.4 : 4.2; const z = lt < .6 ? 0 : lt < 2 ? (lt - .6) * 1.4 : 1.96 + (lt - 2) * 4.2;
+  grid.position.z = -(z % 1); S2.c.position.set(3.4, 1.5, 5.4); S2.c.lookAt(0, .75, 0); R.render(S2.s, S2.c); };
+// 3 michelle samba with spotlights
+const S3 = stage(0x0d0806); const mic = await loadCharacter('michelle', R); S3.s.add(mic.root); floor(S3.s, 0x1a120a, 5);
+const spot = new THREE.SpotLight(0xffd58a, 120, 12, .45, .5); spot.position.set(0, 6, 2); spot.castShadow = true; S3.s.add(spot); S3.s.add(spot.target);
+const spot2 = new THREE.SpotLight(0xff6a3d, 60, 12, .5, .6); spot2.position.set(-3, 4, -2); S3.s.add(spot2); S3.s.add(spot2.target); S3.s.add(new THREE.AmbientLight(0xffffff, .25));
+const mclip = mic.names[0];
+const draw3 = lt => { mic.pose([{ clip: mclip, time: lt + 1.5 }]); const a = -.4 + lt * .12; S3.c.position.set(Math.sin(a) * 5.2, 1.4, Math.cos(a) * 5.2); S3.c.lookAt(0, .75, 0); R.render(S3.s, S3.c); };
+// 4 talking face, lip-synced to VO cues
+const S4 = stage(0x05080d, 24); const face = await loadCharacter('facecap', R); S4.s.add(face.root);
+const box = new THREE.Box3().setFromObject(face.root), fc = box.getCenter(new THREE.Vector3()), fs = box.getSize(new THREE.Vector3());
+face.root.position.sub(fc); const holder = new THREE.Group(); holder.add(face.root); S4.s.add(holder);
+S4.c.position.set(0, fs.y * .05, fs.y * 4.2); S4.c.lookAt(0, 0, 0); keyLight(S4.s, 0xfff2e0, 2.5, [2, 3, 5]); const r4 = new THREE.PointLight(0x47f5ff, 8, 10); r4.position.set(-1, .5, -1); S4.s.add(r4);
+const cues = (await (await fetch('/home/claude/test/lips_ur.json')).json()).mouthCues;
+const talk = talkingFace(face.root, cues, { head: holder, intensity: 1.1 });
+const phrases = [[0, 'السلام علیکم! میرے اسٹوڈیو میں خوش آمدید۔'], [4.05, 'ہر ٹول تیار ہے۔']];
+const draw4 = lt => { talk(lt - .35); const ph = phrases.filter(p => lt - .35 >= p[0]).pop() || phrases[0]; $('#cap4').textContent = ph[1]; $('#cap4').style.opacity = FX.clamp((lt - .2) / .3); R.render(S4.s, S4.c); };
+// 5 animals
+const S5 = stage(0x87b6d8, 40); S5.s.fog = new THREE.Fog(0x9cc4e0, 20, 120); S5.s.add(new THREE.HemisphereLight(0xffffff, 0x445522, 2.2)); keyLight(S5.s, 0xfff2d0, 2.5, [5, 10, 5]);
+const gnd = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({ color: 0x6b8f3e, roughness: 1 })); gnd.rotation.x = -Math.PI / 2; S5.s.add(gnd);
+const horse = await loadCharacter('horse', R); horse.root.scale.setScalar(.011); S5.s.add(horse.root);
+const birds = []; for (const [n, y, z, s] of [['parrot', 6, -6, .035], ['flamingo', 8.5, -12, .03], ['stork', 7, -9, .03]]) { const b = await loadCharacter(n, R); b.root.scale.setScalar(s); S5.s.add(b.root); birds.push({ b, y, z }); }
+S5.c.position.set(0, 3, 12); S5.c.lookAt(0, 3.5, 0);
+const draw5 = lt => { horse.pose([{ clip: horse.names[0], time: lt }]); horse.root.position.set(-9 + lt * 4.4, 0, -3); horse.root.rotation.y = Math.PI / 2;
+  birds.forEach(({ b, y, z }, i) => { b.pose([{ clip: b.names[0], time: lt * 1.2 + i }]); b.root.position.set(10 - lt * (4 + i), y + Math.sin(lt * 2 + i) * .4, z); b.root.rotation.y = -Math.PI / 2; });
+  R.render(S5.s, S5.c); };
+// 6 avatar grid (2D)
+const styles = ['adventurer', 'avataaars', 'bigSmile', 'bottts', 'croodles', 'funEmoji', 'lorelei', 'micah', 'miniavs', 'notionists', 'openPeeps', 'personas', 'pixelArt', 'toonHead', 'thumbs', 'dylan'];
+const seeds = ['Ahmed', 'Sara', 'Zain', 'Ayesha'];
+$('#av').innerHTML = styles.map((s, i) => `<div><img src="/home/claude/toolkit/characters/avatars/${s}_${seeds[i % 4]}.svg"></div>`).join('');
+await Promise.all([...document.images].map(im => im.decode().catch(() => 0)));
+const tl6 = gsap.timeline({ paused: true }); tl6.from('#t6', { y: 40, opacity: 0, duration: .6 }, 0).from('#av div', { scale: 0, rotation: -12, opacity: 0, duration: .55, ease: 'back.out(1.8)', stagger: { each: .07, from: 'random' } }, .2);
+const draw6 = lt => { R.setClearColor(0x000000, 0); R.clear(); tl6.seek(lt, false); };
+
+const titles = ['#t1', '#t2', '#t3', '#t4', '#t5'];
+const scenes = [draw1, draw2, draw3, draw4, draw5, draw6];
+window.renderAt = t => { let k = 0; while (k < scenes.length - 1 && t >= ST[k + 1]) k++; const lt = t - ST[k];
+  scenes.forEach((_, i) => $('#o' + (i + 1)).style.display = i === k ? '' : 'none');
+  if (titles[k]) { const el = $(titles[k]); const p = FX.ease.expo(FX.clamp(lt / .7)); el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * 40}px)`; }
+  scenes[k](lt); };
+window.DURATION = ST[ST.length - 1] + DUR[DUR.length - 1]; window.ready = true;
+</script></body></html>

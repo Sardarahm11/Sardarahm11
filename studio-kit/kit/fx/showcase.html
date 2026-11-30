@@ -1,0 +1,143 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/home/claude/toolkit/fx/fx.css">
+<script type="importmap">{"imports":{"three":"/home/claude/toolkit/node/node_modules/three/build/three.module.js","three/addons/":"/home/claude/toolkit/node/node_modules/three/examples/jsm/"}}</script>
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#05050a;color:#fff}
+.scene{position:absolute;inset:0;overflow:hidden}
+.tag{position:absolute;left:0;right:0;top:170px;text-align:center;font:600 30px 'JetBrains Mono';letter-spacing:10px;color:rgba(255,255,255,.55)}
+canvas.full{position:absolute;inset:0;width:1080px;height:1920px}
+/* S1 */
+#s1{background:radial-gradient(circle at 50% 45%,#2c210b 0%,#0a0805 60%,#040303 100%)}
+#s1 h1{position:absolute;top:640px;width:100%;margin:0;text-align:center;font:400 250px/0.9 'Bebas Neue';letter-spacing:6px}
+#s1 h3{position:absolute;top:1120px;width:100%;margin:0;text-align:center;font:500 46px 'Cinzel';letter-spacing:18px;color:#e9d9a6}
+#s1 .line{position:absolute;top:1080px;left:240px;width:600px;height:2px;background:linear-gradient(90deg,transparent,#f5c542,transparent);transform-origin:center}
+/* S2 */
+#s2{background:radial-gradient(circle at 50% 55%,#062a33 0%,#02090d 65%)}
+#s2 h2{position:absolute;top:300px;width:100%;margin:0;text-align:center;font:700 92px 'Orbitron';letter-spacing:8px}
+#s2 .hud{position:absolute;bottom:330px;left:0;right:0;text-align:center;font:500 34px 'JetBrains Mono';color:#47f5ff;letter-spacing:6px}
+/* S3 */
+#s3{background:#07060b}
+#s3 .g{position:absolute;top:760px;width:100%;text-align:center;font:400 210px 'Anton';letter-spacing:4px;color:#f3f3f3}
+#s3 .sub{position:absolute;top:1060px;width:100%;text-align:center;font:500 44px 'Space Grotesk';color:#9aa}
+/* S4 */
+#s4{background:radial-gradient(circle at 50% 50%,#1b1206,#050403 70%)}
+#s4 .num{position:absolute;top:780px;width:100%;text-align:center;font:800 150px 'Unbounded'}
+#s4 .lbl{position:absolute;top:1000px;width:100%;text-align:center;font:600 44px 'JetBrains Mono';color:#e8d7a0;letter-spacing:6px}
+/* S5 */
+#s5{background:linear-gradient(160deg,#151a2e,#07080f 60%);perspective:1600px}
+#s5 h2{position:absolute;top:300px;width:100%;margin:0;text-align:center;font:700 84px 'Syne'}
+#s5 .card{position:absolute;left:170px;width:740px;height:240px;display:flex;align-items:center;gap:40px;padding:0 50px;box-sizing:border-box;font:600 52px 'Space Grotesk'}
+#s5 .card img{width:120px;height:120px}
+#s5 .card small{display:block;font:500 30px 'Inter';color:#aab}
+#s5 .card .pct{margin-left:auto;font:700 46px 'Unbounded';color:#3ef0a0}
+#s5 .note{position:absolute;bottom:260px;width:100%;text-align:center;font:500 28px 'Inter';color:#778}
+/* S6 */
+#s6{background:#060b0a}
+#s6 h2{position:absolute;top:300px;width:100%;margin:0;text-align:center;font:700 80px 'Sora'}
+#s6 svg{position:absolute;left:90px;top:640px}
+/* S7 */
+#s7{background:radial-gradient(circle at 50% 30%,#2a1648,#0a0612 70%)}
+#s7 .fx-phone{left:280px;top:520px}
+#s7 h2{position:absolute;top:240px;width:100%;margin:0;text-align:center;font:700 76px 'Playfair Display'}
+#s7 .notif{position:absolute;left:24px;right:24px;height:150px;border-radius:34px;display:flex;align-items:center;gap:24px;padding:0 26px;box-sizing:border-box;font:600 30px 'Inter'}
+#s7 .notif i{width:84px;height:84px;border-radius:22px;background:linear-gradient(135deg,#f5c542,#b8860b);flex:none}
+#s7 .notif small{display:block;font:400 24px 'Inter';color:#bbc}
+/* S8 */
+#s8{background:#000}
+#s8 .cap{position:absolute;bottom:300px;width:100%;text-align:center;font:600 44px 'JetBrains Mono';color:#fff;letter-spacing:4px}
+.brand{position:absolute;bottom:120px;width:100%;text-align:center;font:500 26px 'Inter';color:rgba(255,255,255,.35);letter-spacing:8px}
+</style></head><body>
+
+<div class="scene" id="s1"><canvas class="full" id="p1"></canvas><div class="tag">01 · KINETIC TYPE + LIGHT SWEEP</div>
+  <h1 class="fx-gold" id="t1">PREMIUM</h1><div class="line" id="l1"></div><h3 id="h31">MOTION STUDIO</h3><div class="fx-vignette"></div></div>
+
+<div class="scene" id="s2"><canvas class="full" id="gl2"></canvas><div class="fx-grid" style="opacity:.35"></div><div class="tag">02 · 3D HOLOGRAM</div>
+  <h2 class="fx-neon" id="t2">HOLOGRAM</h2><div class="hud" id="hud2"></div><div class="fx-scanlines"></div><div class="fx-vignette"></div></div>
+
+<div class="scene" id="s3"><canvas class="fx-noise full" id="n3"></canvas><div class="tag">03 · RGB GLITCH</div>
+  <div class="g fx-glitch" id="g3" data-text="BREAKING">BREAKING</div><div class="sub" id="sub3">signal interrupted</div><div class="fx-scanlines"></div></div>
+
+<div class="scene" id="s4"><canvas class="full" id="p4"></canvas><div class="tag">04 · COUNTER + BURST</div>
+  <div class="num fx-gold" id="num4">0</div><div class="lbl" id="lbl4">COMMUNITY MEMBERS</div><div class="fx-vignette"></div></div>
+
+<div class="scene" id="s5"><div class="tag">05 · GLASS CARDS + CRYPTO ICONS</div><h2 id="t5">Your Watchlist</h2>
+  <div class="card fx-glass" id="c1" style="top:620px"><img src="/home/claude/toolkit/node/node_modules/cryptocurrency-icons/svg/color/btc.svg"><div>Bitcoin<small>BTC</small></div><span class="pct">+2.4%</span></div>
+  <div class="card fx-glass" id="c2" style="top:900px"><img src="/home/claude/toolkit/node/node_modules/cryptocurrency-icons/svg/color/eth.svg"><div>Ethereum<small>ETH</small></div><span class="pct">+1.8%</span></div>
+  <div class="card fx-glass gold" id="c3" style="top:1180px"><img src="/home/claude/toolkit/node/node_modules/cryptocurrency-icons/svg/color/bnb.svg"><div>BNB<small>BNB</small></div><span class="pct">+3.1%</span></div>
+  <div class="note">Sample numbers for demo only</div></div>
+
+<div class="scene" id="s6"><div class="tag">06 · CHART DRAW</div><h2 id="t6">Growth Curve</h2>
+  <svg width="900" height="760" viewBox="0 0 900 760"><defs><linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3ef0a0" stop-opacity=".45"/><stop offset="1" stop-color="#3ef0a0" stop-opacity="0"/></linearGradient></defs>
+  <g stroke="rgba(255,255,255,.08)"><line x1="0" x2="900" y1="150" y2="150"/><line x1="0" x2="900" y1="350" y2="350"/><line x1="0" x2="900" y1="550" y2="550"/></g>
+  <path id="area6" fill="url(#ga)" d=""/><path id="path6" fill="none" stroke="#3ef0a0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d=""/><circle id="dot6" r="18" fill="#fff" stroke="#3ef0a0" stroke-width="8"/></svg></div>
+
+<div class="scene" id="s7"><div class="tag">07 · PHONE MOCKUP + UI</div><h2 id="t7">Stay Notified</h2>
+  <div class="fx-phone" id="ph7"><div class="screen" id="scr7" style="background:linear-gradient(180deg,#1c1530,#0c0a14)"><div class="island"></div>
+    <div class="notif fx-glass" id="n71" style="top:120px"><i></i><div>Reward unlocked<small>Tap to view details</small></div></div>
+    <div class="notif fx-glass" id="n72" style="top:300px"><i style="background:linear-gradient(135deg,#47f5ff,#2563eb)"></i><div>New campaign live<small>Check eligibility</small></div></div>
+    <div class="notif fx-glass" id="n73" style="top:480px"><i style="background:linear-gradient(135deg,#3ef0a0,#0f766e)"></i><div>Task completed<small>Progress 3 / 3</small></div></div>
+  </div></div></div>
+
+<div class="scene" id="s8"><canvas class="full" id="gl8" width="1080" height="1920"></canvas><div class="tag" style="z-index:2">08 · 214 GL TRANSITIONS</div><div class="cap" id="cap8"></div></div>
+<div class="brand">TOOLKIT SHOWCASE</div>
+
+<script src="/home/claude/toolkit/js/gsap.min.js"></script>
+<script src="/home/claude/toolkit/js/ScrambleTextPlugin.min.js"></script>
+<script src="/home/claude/toolkit/fx/fx.js"></script>
+<script src="/home/claude/toolkit/fx/gltrans.js"></script>
+<script type="module">
+import { basicStage, makeCoin, makeHoloGlobe, makeProjector, THREE } from '/home/claude/toolkit/fx/hologram.mjs';
+gsap.registerPlugin(ScrambleTextPlugin);
+const D = 3, $ = s => document.querySelector(s), mk = () => gsap.timeline({ paused: true });
+await document.fonts.ready;
+// S1
+const tl1 = mk(), ch1 = FX.split($('#t1')), sh1 = FX.shine($('#t1'));
+tl1.from(ch1, { y: 220, rotationX: -90, opacity: 0, duration: .9, stagger: .05, ease: 'expo.out' }, .1)
+  .fromTo(sh1, { '--sweep': '100%' }, { '--sweep': '0%', duration: 1.1, ease: 'power2.inOut' }, 1.15)
+  .from('#l1', { scaleX: 0, duration: .8, ease: 'expo.out' }, .7).from('#h31', { opacity: 0, letterSpacing: '50px', duration: 1.2, ease: 'power3.out' }, .8)
+  .to('#s1 h1,#s1 h3,#l1', { scale: 1.06, duration: D, ease: 'none' }, 0);
+const p1 = FX.particles($('#p1'), { count: 160, seed: 11 });
+// S2 — three.js hologram
+const st = basicStage($('#gl2')); const globe = makeHoloGlobe(1.15); globe.position.y = -.1; st.scene.add(globe);
+const coin = makeCoin({ symbol: '₿' }); coin.scale.setScalar(.55); coin.position.set(0, 0, .2); st.scene.add(coin);
+const proj = makeProjector(); proj.position.y = -.4; st.scene.add(proj);
+const tl2 = mk(); tl2.from('#t2', { opacity: 0, y: -40, duration: .6 }, .1).to('#hud2', { duration: 1.4, scrambleText: { text: 'SCAN · 3D · LIVE', chars: '01<>/#', speed: .6 } }, .4);
+function draw2(lt) {
+  globe.rotation.y = lt * .8; globe.children.forEach(c => { if (c.material.uniforms) c.material.uniforms.uTime.value = lt; if (c.userData.spin) c.rotation.z = lt * c.userData.spin; });
+  coin.rotation.y = lt * 2.2; coin.position.y = Math.sin(lt * 2) * .08; const s = Math.min(1, lt / .6); globe.scale.setScalar(.6 + .4 * FX.ease.back(s));
+  st.renderer.render(st.scene, st.cam);
+}
+// S3
+const tl3 = mk(); tl3.from('#g3', { scale: 1.4, opacity: 0, duration: .35, ease: 'power4.out' }, .05).to('#sub3', { duration: 1.2, scrambleText: { text: 'SIGNAL INTERRUPTED', chars: 'upperCase' } }, .5);
+const draw3 = lt => { FX.glitch($('#g3'), lt, [[.1, .35], [1.2, .25], [2.1, .5]], 3); FX.grain($('#n3'), lt, 60); const sh = FX.shake(lt, 2.1, .5, 16); $('#s3').style.transform = `translate(${sh.x}px,${sh.y}px)`; };
+// S4
+const tl4 = mk(); FX.counter(tl4, $('#num4'), 0, 1000000, .2, 1.8, { suffix: '+' }); tl4.from('#lbl4', { opacity: 0, y: 30, duration: .6 }, .4).fromTo('#num4', { scale: .85 }, { scale: 1, duration: 2.2, ease: 'power2.out' }, 0);
+const c4 = $('#p4'); c4.width = 1080; c4.height = 1920; const x4 = c4.getContext('2d'); const pp4 = FX.particles(document.createElement('canvas'), { count: 120, seed: 4, w: 1080, h: 1920 });
+const draw4 = lt => { x4.clearRect(0, 0, 1080, 1920); pp4.draw(lt); x4.drawImage(pp4.canvas || c4, 0, 0); FX.burst(x4, 540, 860, lt - 2.0, { radius: 520, count: 18 }); FX.burst(x4, 540, 860, lt - 2.12, { radius: 380, count: 12, color: '#fff1b8', rot: .2 }); };
+// S5
+const tl5 = mk(); tl5.from('#t5', { opacity: 0, y: 40, duration: .6 }, 0);
+['#c1', '#c2', '#c3'].forEach((c, i) => tl5.from(c, { rotationX: -75, y: 200, opacity: 0, duration: .9, ease: 'expo.out', transformOrigin: '50% 100%' }, .25 + i * .22));
+tl5.to('#c3', { scale: 1.05, duration: .5, ease: 'power2.inOut', yoyo: true, repeat: 1 }, 1.7);
+// S6 chart
+const pts = Array.from({ length: 13 }, (_, i) => [i * 75, 600 - (i * 34 + Math.sin(i * 1.3) * 60 + (i > 8 ? (i - 8) * 40 : 0))]);
+const pathD = pts.map((p, i) => (i ? 'L' : 'M') + p[0] + ' ' + p[1]).join(' '); $('#path6').setAttribute('d', pathD);
+const len = $('#path6').getTotalLength(); $('#path6').style.strokeDasharray = len;
+const tl6 = mk(); tl6.from('#t6', { opacity: 0, y: 40, duration: .6 }, 0);
+const draw6 = lt => { const p = FX.ease.inOut(FX.prog(lt, .3, 2.0)); $('#path6').style.strokeDashoffset = len * (1 - p); const pt = $('#path6').getPointAtLength(len * p);
+  $('#dot6').setAttribute('cx', pt.x); $('#dot6').setAttribute('cy', pt.y); $('#area6').setAttribute('d', pathD.split(' L').slice(0, Math.max(1, Math.ceil(p * 12) + 1)).join(' L') + ` L${pt.x} ${pt.y} L${pt.x} 760 L0 760 Z`); };
+// S7 phone
+const tl7 = mk(); tl7.from('#t7', { opacity: 0, y: 40, duration: .6 }, 0).from('#ph7', { y: 500, rotation: 8, opacity: 0, duration: 1, ease: 'expo.out' }, .1);
+['#n71', '#n72', '#n73'].forEach((n, i) => tl7.from(n, { x: -560, opacity: 0, duration: .55, ease: 'back.out(1.4)' }, .9 + i * .45));
+// S8 GL transitions
+const mkImg = (c1, c2, label) => { const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; const x = c.getContext('2d'); const g = x.createLinearGradient(0, 0, 1080, 1920); g.addColorStop(0, c1); g.addColorStop(1, c2); x.fillStyle = g; x.fillRect(0, 0, 1080, 1920);
+  x.fillStyle = 'rgba(255,255,255,.92)'; x.font = '400 230px "Bebas Neue"'; x.textAlign = 'center'; x.fillText(label, 540, 1020); return c; };
+const imgs = [mkImg('#f5c542', '#3b2504', 'SCENE A'), mkImg('#47f5ff', '#071a3a', 'SCENE B'), mkImg('#ff3df2', '#2b0630', 'SCENE C'), mkImg('#3ef0a0', '#04261c', 'SCENE D')];
+const T8 = await GLTrans.create($('#gl8')); const tr8 = ['GlitchDisplace', 'LightStreaks', 'Hologram'];
+const draw8 = lt => { const k = Math.min(2, Math.floor(lt / 1)), p = FX.ease.inOut(FX.clamp((lt - k) / .8)); T8.render(imgs[k], imgs[k + 1], p, tr8[k]); $('#cap8').textContent = tr8[k]; };
+
+const scenes = [
+  { el: $('#s1'), tl: tl1, draw: lt => p1.draw(lt) }, { el: $('#s2'), tl: tl2, draw: draw2 }, { el: $('#s3'), tl: tl3, draw: draw3 }, { el: $('#s4'), tl: tl4, draw: draw4 },
+  { el: $('#s5'), tl: tl5 }, { el: $('#s6'), tl: tl6, draw: draw6 }, { el: $('#s7'), tl: tl7 }, { el: $('#s8'), draw: draw8 }
+].map((s, i) => Object.assign(s, { start: i * D, dur: D }));
+window.renderAt = FX.scenes(scenes); window.DURATION = scenes.length * D; window.ready = true;
+</script></body></html>
